@@ -335,3 +335,59 @@ func TestTabCompletionHasADeadline(t *testing.T) {
 		t.Error("Tab's context has no deadline")
 	}
 }
+
+// TestNotesKeepTheirOrder: notes sent in quick succession reach the screen in
+// the order given (a goroutine per Note let them race for the lock).
+func TestNotesKeepTheirOrder(t *testing.T) {
+	r := newRig(t, Options{})
+	r.attach()
+	r.ses.SetShell(&recShell{}, nil)
+	const n = 100
+	r.onUI(func() {
+		for i := range n {
+			r.ses.Note(fmt.Sprintf("note-%03d", i))
+		}
+	})
+	r.until("last note", func() bool { return strings.Contains(r.text(), fmt.Sprintf("note-%03d", n-1)) })
+	txt, last := r.text(), -1
+	for i := range n {
+		at := strings.Index(txt, fmt.Sprintf("note-%03d", i))
+		if at < 0 {
+			t.Fatalf("note %d missing", i)
+		}
+		if at < last {
+			t.Fatalf("note %d came out before note %d", i, i-1)
+		}
+		last = at
+	}
+}
+
+// TestNotesAfterTheQueueDrained: the drain goroutine ends when the queue is
+// empty and the next Note starts a new one; a note met while a command runs
+// is dropped, not kept for later.
+func TestNotesAfterTheQueueDrained(t *testing.T) {
+	r := newRig(t, Options{})
+	r.attach()
+	r.ses.SetShell(&recShell{}, nil)
+	idle := func() bool {
+		r.ses.noteMu.Lock()
+		defer r.ses.noteMu.Unlock()
+		return !r.ses.draining && len(r.ses.notes) == 0
+	}
+	r.onUI(func() { r.ses.Note("first") })
+	r.until("first", func() bool { return strings.Contains(r.text(), "first") })
+	r.until("drained", idle)
+	r.ses.mu.Lock()
+	r.ses.run = func() {}
+	r.ses.mu.Unlock()
+	r.onUI(func() { r.ses.Note("held") })
+	r.until("held consumed", idle)
+	r.ses.mu.Lock()
+	r.ses.run = nil
+	r.ses.mu.Unlock()
+	r.onUI(func() { r.ses.Note("second") })
+	r.until("second", func() bool { return strings.Contains(r.text(), "second") })
+	if strings.Contains(r.text(), "held") {
+		t.Error("a note shown over a running command")
+	}
+}

@@ -92,6 +92,10 @@ type Session struct {
 	in       chan string
 	started  bool
 	pending  []string
+
+	noteMu   sync.Mutex // guards notes and draining, never held with mu
+	notes    []string
+	draining bool
 }
 
 // New returns a session with no shell (a submitted line says so) until
@@ -222,14 +226,45 @@ func (t *Session) Note(text string) {
 	if !t.started || t.Running.Get() {
 		return
 	}
-	go func() {
-		t.mu.Lock()
-		defer t.mu.Unlock()
-		if t.run != nil {
-			return // a command owns the screen
+	// One drain goroutine at a time, so notes reach the screen in the order
+	// they were given (a goroutine per call raced for the lock).
+	t.noteMu.Lock()
+	if len(t.notes) < PendingWrites {
+		t.notes = append(t.notes, text)
+	}
+	start := !t.draining
+	t.draining = true
+	t.noteMu.Unlock()
+	if start {
+		go t.drainNotes()
+	}
+}
+
+// nextNote pops the oldest queued note; with none left it ends the drain.
+func (t *Session) nextNote() (string, bool) {
+	t.noteMu.Lock()
+	defer t.noteMu.Unlock()
+	if len(t.notes) > 0 {
+		text := t.notes[0]
+		t.notes = t.notes[1:]
+		return text, true
+	}
+	t.draining = false
+	return "", false
+}
+
+func (t *Session) drainNotes() {
+	for {
+		text, ok := t.nextNote()
+		if !ok {
+			return
 		}
-		t.out(t.r.Print([]string{text}, t.ed.State()))
-	}()
+		t.mu.Lock()
+		if t.run == nil { // else a command owns the screen
+			t.out(t.r.Print([]string{text}, t.ed.State()))
+		}
+		t.mu.Unlock()
+	}
 }
 
 func (t *Session) key(k lineedit.Key) {
