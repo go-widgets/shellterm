@@ -5,8 +5,8 @@ github.com/dsnet/compress v0.0.2-0.20230904184137-39efe44ab707/go.mod h1:qssHWj6
 github.com/dsnet/golib v0.0.0-20171103203638-1ea166775780/go.mod h1:Lj+Z9rebOhdfkVLjJ8T6VcRQv3SXugXy999NBtR9aFY=
 github.com/go-crdt/crdt v0.59.0 h1:2gp9+qVo6zN4Y5A6fUKkHufZjJGUJQZ2R4xecDrO0xQ=
 github.com/go-crdt/crdt v0.59.0/go.mod h1:kHlReXEoryOyNeoSZv7GizHHuSZ+DmVi2AuGIRb0jNc=
-github.com/go-gfx/gfx v0.44.0 h1:Z9MjWNch5Y1x6vhtzNVvPROtHHTHCdupZ7XVKntPAAg=
-github.com/go-gfx/gfx v0.44.0/go.mod h1:hxlz1mE4cWElBjah97Vuw3fnP6vGZOdccg79tPO3FzY=
+github.com/go-gfx/gfx v0.45.0 h1:iX6C4w2gyMtr/uisn9hkC8195CdoTpZ4G3yY1R4fHto=
+github.com/go-gfx/gfx v0.45.0/go.mod h1:hxlz1mE4cWElBjah97Vuw3fnP6vGZOdccg79tPO3FzY=
 github.com/go-icons/iconoir v0.3.0 h1:kHG2sU5IsCvtBS1JICuXgfFo5f8UfwY1m7KYMVy97CI=
 github.com/go-icons/iconoir v0.3.0/go.mod h1:lPh5OuzVQ+rR4qDPGgAdSRUhnCbHeCAX70HDdwp8/RI=
 github.com/go-images/images v0.3.0 h1:uj0bNC9HTvMZF4HvHf5XNVlXYB6zAr8uAdbieTMzuvE=
@@ -31,8 +31,8 @@ github.com/go-widgets/painter v0.19.0 h1:a2YcBiISf6JT84kT6xGy7KFExUwGiXrDOESm40d
 github.com/go-widgets/painter v0.19.0/go.mod h1:8kERcZUoWNyLIas1NsMWiYynvvyx+hcB2cNIh0Bx0yc=
 github.com/go-widgets/textinput v0.1.0 h1:ifx1RjbPIWtlokoBLV1ZwlH+0CeixoMbswlqhNvYNmw=
 github.com/go-widgets/textinput v0.1.0/go.mod h1:Y/k3PDtUEMQ/4psCVKdmUStNWa/EsVAMcCKG2lEtQ5c=
-github.com/go-widgets/toolkit v0.423.0 h1:8BpugC49fDP9Y/yW1lTWUOSyVn6sT187XIHGO+zDWg0=
-github.com/go-widgets/toolkit v0.423.0/go.mod h1:l5yVnoMyhYScf1lf+Z8zjLj3GIQByKAJRw0G7ONswG8=
+github.com/go-widgets/toolkit v0.437.0 h1:n9dfVZb8ArlMr58MxwOllJa1wl/Qb9QEa+qetI2/lLw=
+github.com/go-widgets/toolkit v0.437.0/go.mod h1:ZNdGNx1bHrD4MZ2XdJ78EymgG16qG/BeQftM/p5A0Wk=
 github.com/go-widgets/vcs v0.1.0 h1:1pZQygSsKBWZepAgsTdqh1bwHBjPwaLM4p7bAAONGnk=
 github.com/go-widgets/vcs v0.1.0/go.mod h1:c2SbtsVVLJUJAf/vOeMKkFWZRFyMAeDrY8rfyUyIevs=
 github.com/google/go-cmp v0.5.5/go.mod h1:v8dTdLbMG2kIc/vJvl+f65V22dbkXbowE6jgT/gNBxE=
